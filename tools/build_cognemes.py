@@ -1,7 +1,7 @@
 """Собирает картотеку data/02_cognemes.json (json-1, задание 2) из таблиц 03_функция_*.xlsx и проверяет её
 по требованиям методички.
 
-Если data/02_cognemes.json уже есть и в нём заполнено clue_base (задание 3), эти значения сохраняются.
+clue_base (задание 3) берётся из 05_clue_base_*.xlsx: свой вариант, а если его нет — заготовка; остальным — null.
 
 Запуск из корня репозитория:  python tools/build_cognemes.py
 """
@@ -48,6 +48,21 @@ def read_cards():
     return [cards[i] for i in sorted(cards)]
 
 
+def read_clue_base():
+    base = {}
+    for key in ('Тахиров', 'Чахкиев'):
+        path = os.path.join(ROOT, f'05_clue_base_{key}.xlsx')
+        if not os.path.exists(path):
+            continue
+        ws = openpyxl.load_workbook(path)['clue_base']
+        for r in range(2, ws.max_row + 1):
+            cid = ws.cell(r, 1).value
+            if isinstance(cid, int):
+                own, draft = ws.cell(r, 7).value, ws.cell(r, 6).value
+                base[cid] = re.sub(r'\s+', ' ', str(own if own not in (None, '') else draft)).strip()
+    return base
+
+
 def check(cards):
     errors = []
     if [c['cogneme_id'] for c in cards] != list(range(1, 51)):
@@ -65,6 +80,8 @@ def check(cards):
             errors.append(f'{cid} {w}: clue_origin «{c["clue_origin"]}»')
         if c['function'] not in FUNCTIONS:
             errors.append(f'{cid} {w}: функция «{c["function"]}»')
+        if c['clue_base'] and stem in c['clue_base'].lower():
+            errors.append(f'{cid} {w}: в clue_base есть начало слова-ответа «{stem}»')
     if len({c['sense_method'] for c in cards}) < 5:
         errors.append('используется меньше 5 разных способов задания смысла')
     if len({c['word'] for c in cards}) != len(cards):
@@ -74,10 +91,9 @@ def check(cards):
 
 def main():
     cards = read_cards()
-    if os.path.exists(OUT):  # не терять clue_base, заполненный в задании 3
-        old = {c['cogneme_id']: c.get('clue_base') for c in json.load(open(OUT, encoding='utf-8'))['cognemes']}
-        for c in cards:
-            c['clue_base'] = old.get(c['cogneme_id'])
+    base = read_clue_base()
+    for c in cards:
+        c['clue_base'] = base.get(c['cogneme_id'])
     errors = check(cards)
     if errors:
         print('ОШИБКИ:', *errors, sep='\n  ')
@@ -91,6 +107,7 @@ def main():
     print('способы:', dict(Counter(c['sense_method'] for c in cards)))
     print('clue_origin:', dict(Counter(c['clue_origin'] for c in cards)))
     print('функция:', dict(Counter(c['function'] for c in cards)))
+    print('clue_base заполнено:', sum(c['clue_base'] is not None for c in cards))
 
 
 if __name__ == '__main__':
