@@ -1,0 +1,394 @@
+{
+  "crosswords": [
+    {
+      "crossword_no": 1,
+      "title": "Клиент, сервер и запрос",
+      "rows": 14,
+      "cols": 12,
+      "entries": [
+        {
+          "number": 1,
+          "cogneme_id": 5,
+          "direction": "down",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "number": 2,
+          "cogneme_id": 9,
+          "direction": "down",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "number": 3,
+          "cogneme_id": 8,
+          "direction": "down",
+          "row": 0,
+          "col": 9
+        },
+        {
+          "number": 4,
+          "cogneme_id": 2,
+          "direction": "down",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "number": 5,
+          "cogneme_id": 39,
+          "direction": "across",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "number": 6,
+          "cogneme_id": 3,
+          "direction": "down",
+          "row": 6,
+          "col": 6
+        },
+        {
+          "number": 7,
+          "cogneme_id": 6,
+          "direction": "across",
+          "row": 8,
+          "col": 1
+        },
+        {
+          "number": 8,
+          "cogneme_id": 10,
+          "direction": "across",
+          "row": 9,
+          "col": 9
+        },
+        {
+          "number": 9,
+          "cogneme_id": 7,
+          "direction": "across",
+          "row": 11,
+          "col": 1
+        },
+        {
+          "number": 10,
+          "cogneme_id": 1,
+          "direction": "across",
+          "row": 13,
+          "col": 1
+        }
+      ]
+    },
+    {
+      "crossword_no": 2,
+      "title": "Требования и модели процессов",
+      "rows": 14,
+      "cols": 13,
+      "entries": [
+        {
+          "number": 1,
+          "cogneme_id": 19,
+          "direction": "down",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "number": 2,
+          "cogneme_id": 15,
+          "direction": "down",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "number": 3,
+          "cogneme_id": 18,
+          "direction": "down",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "number": 4,
+          "cogneme_id": 16,
+          "direction": "down",
+          "row": 0,
+          "col": 6
+        },
+        {
+          "number": 5,
+          "cogneme_id": 50,
+          "direction": "down",
+          "row": 0,
+          "col": 10
+        },
+        {
+          "number": 6,
+          "cogneme_id": 11,
+          "direction": "across",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "number": 7,
+          "cogneme_id": 17,
+          "direction": "down",
+          "row": 1,
+          "col": 8
+        },
+        {
+          "number": 8,
+          "cogneme_id": 12,
+          "direction": "down",
+          "row": 2,
+          "col": 12
+        },
+        {
+          "number": 9,
+          "cogneme_id": 14,
+          "direction": "across",
+          "row": 9,
+          "col": 5
+        },
+        {
+          "number": 10,
+          "cogneme_id": 13,
+          "direction": "across",
+          "row": 13,
+          "col": 0
+        }
+      ]
+    },
+    {
+      "crossword_no": 3,
+      "title": "Архитектура и масштабирование",
+      "rows": 14,
+      "cols": 13,
+      "entries": [
+        {
+          "number": 1,
+          "cogneme_id": 24,
+          "direction": "across",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "number": 2,
+          "cogneme_id": 21,
+          "direction": "down",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "number": 3,
+          "cogneme_id": 23,
+          "direction": "across",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "number": 4,
+          "cogneme_id": 26,
+          "direction": "down",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "number": 5,
+          "cogneme_id": 4,
+          "direction": "down",
+          "row": 3,
+          "col": 11
+        },
+        {
+          "number": 6,
+          "cogneme_id": 25,
+          "direction": "across",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "number": 7,
+          "cogneme_id": 28,
+          "direction": "across",
+          "row": 6,
+          "col": 0
+        },
+        {
+          "number": 8,
+          "cogneme_id": 27,
+          "direction": "across",
+          "row": 8,
+          "col": 0
+        },
+        {
+          "number": 9,
+          "cogneme_id": 20,
+          "direction": "across",
+          "row": 10,
+          "col": 1
+        },
+        {
+          "number": 10,
+          "cogneme_id": 22,
+          "direction": "across",
+          "row": 12,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "crossword_no": 4,
+      "title": "Данные и протокол SOAP",
+      "rows": 13,
+      "cols": 14,
+      "entries": [
+        {
+          "number": 1,
+          "cogneme_id": 30,
+          "direction": "across",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "number": 2,
+          "cogneme_id": 38,
+          "direction": "down",
+          "row": 0,
+          "col": 7
+        },
+        {
+          "number": 3,
+          "cogneme_id": 36,
+          "direction": "down",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "number": 4,
+          "cogneme_id": 32,
+          "direction": "across",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "number": 5,
+          "cogneme_id": 31,
+          "direction": "across",
+          "row": 5,
+          "col": 7
+        },
+        {
+          "number": 6,
+          "cogneme_id": 33,
+          "direction": "across",
+          "row": 6,
+          "col": 0
+        },
+        {
+          "number": 7,
+          "cogneme_id": 37,
+          "direction": "across",
+          "row": 7,
+          "col": 4
+        },
+        {
+          "number": 8,
+          "cogneme_id": 29,
+          "direction": "across",
+          "row": 9,
+          "col": 7
+        },
+        {
+          "number": 9,
+          "cogneme_id": 35,
+          "direction": "across",
+          "row": 10,
+          "col": 1
+        },
+        {
+          "number": 10,
+          "cogneme_id": 34,
+          "direction": "across",
+          "row": 12,
+          "col": 2
+        }
+      ]
+    },
+    {
+      "crossword_no": 5,
+      "title": "GraphQL, gRPC и тестирование",
+      "rows": 14,
+      "cols": 14,
+      "entries": [
+        {
+          "number": 1,
+          "cogneme_id": 44,
+          "direction": "across",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "number": 2,
+          "cogneme_id": 46,
+          "direction": "down",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "number": 3,
+          "cogneme_id": 40,
+          "direction": "down",
+          "row": 0,
+          "col": 6
+        },
+        {
+          "number": 4,
+          "cogneme_id": 49,
+          "direction": "down",
+          "row": 0,
+          "col": 12
+        },
+        {
+          "number": 5,
+          "cogneme_id": 48,
+          "direction": "down",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "number": 6,
+          "cogneme_id": 43,
+          "direction": "across",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "number": 7,
+          "cogneme_id": 45,
+          "direction": "across",
+          "row": 5,
+          "col": 2
+        },
+        {
+          "number": 8,
+          "cogneme_id": 47,
+          "direction": "down",
+          "row": 7,
+          "col": 8
+        },
+        {
+          "number": 9,
+          "cogneme_id": 42,
+          "direction": "across",
+          "row": 9,
+          "col": 5
+        },
+        {
+          "number": 10,
+          "cogneme_id": 41,
+          "direction": "across",
+          "row": 12,
+          "col": 0
+        }
+      ]
+    }
+  ]
+}
