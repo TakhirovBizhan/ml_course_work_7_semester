@@ -1,0 +1,479 @@
+URL: https://online.mospolytech.ru/mod/assign/view.php?id=557220
+ВЛОЖЕНИЯ: 
+
+Лабораторная работа 5
+Тема
+Введение в SOAP.
+Цель
+1. 
+Изучить структуру форматов XML, XSD и WSDL. 
+2. 
+Научиться анализировать и интерпретировать
+WSDL-документ как контракт SOAP-сервиса, понимать роль XSD в определении типов
+данных.
+3. 
+Получить навыки проектирования простого
+SOAP-сервиса, включая разработку XML-схем для сложных типов данных.
+Задание:
+1. 
+Изучить Теоретическую часть.
+2. 
+Выполнить Практическую часть.
+3. 
+Оформить отчет и загрузить в ЛМС.
+Теоретическая часть:
+1. Понятие и назначение SOAP
+SOAP (Simple Object Access Protocol) — это протокол обмена
+структурированными сообщениями в распределённой вычислительной среде.
+В отличие от REST, который является архитектурным стилем,
+SOAP — это строгий протокол с формальной спецификацией, определяющей правила
+обмена сообщениями.
+2. Основные компоненты SOAP-сообщения
+SOAP-сообщение представляет собой XML-документ, который
+обязательно содержит следующие элементы:
+· 
+Конверт
+(Envelope) — корневой элемент, который является обязательным для любого
+SOAP-сообщения. Он идентифицирует XML-документ как SOAP-сообщение и определяет
+пространства имён, используемые в сообщении.
+· 
+Заголовок
+(Header) — необязательный элемент, который содержит метаданные, такие как
+информация о маршрутизации, аутентификации, транзакциях или другие контекстные
+данные. Заголовок может содержать атрибут mustUnderstand, указывающий, обязан
+ли получатель обработать данный заголовок.
+· 
+Тело
+(Body) — обязательный элемент, содержащий основную информацию запроса или
+ответа. В теле передаются данные, необходимые для выполнения операции
+(аргументы вызова) или результат выполнения.
+· 
+Данные о
+сбое (Fault) — необязательный элемент, который появляется только в ответных
+сообщениях при возникновении ошибки. Он содержит код ошибки, описание и другую
+диагностическую информацию.
+3. XML (eXtensible Markup
+Language) как основа SOAP
+SOAP-сообщения всегда представлены в формате XML. XML — это
+текстовый формат, предназначенный для хранения и передачи структурированных
+данных. Основные характеристики XML:
+· 
+Иерархическая структура: данные организуются в
+виде дерева элементов.
+· 
+Элементы и атрибуты: информация заключается в
+теги (например, <user>John</user>), дополнительные свойства могут
+быть заданы через атрибуты (<user id="123">).
+· 
+Корневой элемент: каждый XML-документ должен
+иметь один корневой элемент, содержащий все остальные.
+· 
+Объявление XML: может начинаться с пролога <?xml
+version="1.0" encoding="UTF-8"?>.
+· 
+Пространства имён (xmlns): используются для
+избежания конфликтов имён при объединении документов из разных источников.
+Например: <book:title xmlns:book="http://example.com/book">.
+· 
+В SOAP пространства имён играют ключевую роль,
+так как они позволяют различать элементы самого протокола (конверт, заголовок)
+и элементы, относящиеся к конкретному сервису.
+4. XSD (XML Schema Definition) — язык описания структуры XML-документов
+XSD (XML Schema Definition) — это рекомендованный
+консорциумом W3C язык для описания структуры XML-документов. Он определяет:
+· 
+Какие элементы и атрибуты могут присутствовать в
+документе.
+· 
+Их типы данных (строки, числа, даты и т.д.) и
+возможные ограничения (длина, диапазон, регулярные выражения).
+· 
+Порядок следования и количество вхождений.
+Основные компоненты XSD:
+· 
+<schema> — корневой элемент схемы.
+· 
+Простые типы (simpleType) — определяют
+ограничения для элементов, не содержащих вложенных элементов или атрибутов.
+Строятся на основе встроенных типов (string, integer, date, boolean и др.) с
+помощью фасетов (minLength, maxInclusive, pattern и т.д.).
+· 
+Сложные типы (complexType) — описывают элементы,
+которые могут содержать вложенные элементы и/или атрибуты. Внутри сложного типа
+определяются последовательности (sequence), выборы (choice) или другие
+композиторы.
+· 
+Индикаторы количества: minOccurs, maxOccurs (например,
+maxOccurs="unbounded" для неограниченного повторения).
+· 
+Атрибуты (attribute) — определяются внутри
+сложного типа, могут быть обязательными или опциональными.
+3. Язык описания веб-сервисов (WSDL)
+WSDL (Web Services Description Language) - язык определения
+внешних интерфейсов, который определяет взаимодействие (контракт) между потребителем
+и веб-службами SOAP.
+WSDL написан на базе XML и описывает формат запросов и
+ответов, которыми обмениваются заказчик и исполнитель в процессе работы.
+WSDL-документ содержит:
+· 
+Типы
+(Types) — определение типов данных, используемых в сообщениях (часто с
+использованием XML Schema).
+· 
+Сообщения
+(Messages) — абстрактное определение передаваемых данных.
+· 
+Типы
+портов (Port Types) — абстрактный набор операций, поддерживаемых сервисом.
+· 
+Привязки
+(Bindings) — конкретные протоколы и форматы данных для операций и сообщений.
+· 
+Сервис
+(Service) — указание адреса (endpoint), по которому доступен сервис.
+Ознакомиться со структурой WSDL можно на сайте https://www.w3.org/TR/wsdl.html (или
+https://www.tutorialspoint.com/wsdl/wsdl_quick_guide.htm).
+Там же приведено описание XSD формата https://www.w3.org/TR/xmlschema11-1/
+(или https://www.tutorialspoint.com/xsd/xsd_quick_guide.htm).
+Практическая часть:
+1. Исходные данные:
+В качестве основы используйте результаты предыдущих
+лабораторных работ для вашего индивидуального варианта (тематики веб-сервиса):
+· 
+Документ с функциональными требованиями (SRS) из
+ЛР 1.
+· 
+Диаграмму вариантов использования (Use Case
+Diagram) из ЛР 2.
+· 
+Архитектурные диаграммы (C4 model) из ЛР 3.
+2. Задание к выполнению:
+Шаг 1. Анализ применимости SOAP для функций сервиса.
+Проанализируйте функциональные требования вашего сервиса и
+определите, какие операции (варианты использования) потенциально могут быть
+реализованы как SOAP-сервисы. Для этого:
+· 
+Выберите 2-3 операции, которые могут требовать
+повышенной надёжности, безопасности или транзакционности (например,
+"Оформить заказ", "Провести платёж", "Забронировать
+место").
+· 
+Обоснуйте, почему для этих операций использование
+SOAP может быть предпочтительнее REST (ссылаясь на теоретическую часть:
+потребность в WS-Security, гарантиях доставки, поддержке сложных транзакций и
+т.д.).
+Шаг 2. Анализ структуры SOAP-сообщения.
+Для одной выбранной операции (например, "Создать
+бронирование") разработайте структуру SOAP-запроса и SOAP-ответа.
+Определите, какие данные должны передаваться в теле запроса
+(входные параметры операции).
+Определите, какие данные должны возвращаться в теле ответа
+(результат операции).
+Определите, какие метаданные могут потребоваться в заголовке
+(Header) — например, токен аутентификации, идентификатор транзакции, информация
+о маршрутизации.
+Представьте структуру запроса и ответа в виде XML-документов
+с конкретными значениями (примеры сообщений). Это позволит наглядно увидеть
+формат обмена.
+Шаг 3. Проектирование XSD-схемы для типов данных.
+На основе разработанной структуры сообщений создайте XML
+Schema (XSD) для типов данных, используемых в запросах и ответах. 
+XSD-схема должна быть самодостаточной и корректной с точки
+зрения синтаксиса XML Schema. Приведите её в отчёте как отдельный блок.
+Шаг 4. Проектирование WSDL-контракта (логический уровень).
+Для выбранной операции разработайте логическую структуру
+WSDL-документа и опишите:
+· 
+Типы (Types): ссылка на XSD (укажите, что
+определения типов находятся в прилагаемой XSD).
+· 
+Сообщения (Messages): сообщения запроса и
+ответа, их части (parts) с указанием элемента из XSD.
+· 
+Тип порта (Port Type): операция (например,
+createBooking) и связь с сообщениями.
+· 
+Привязка (Binding): укажите, что используется
+SOAP over HTTP, стиль (document/literal) и транспорт (HTTP).
+· 
+Сервис (Service): укажите адрес (можно
+примерный, например, http://example.com/bookingService).
+Шаг 5. Сравнительный анализ SOAP и
+REST для вашего сервиса.
+Вернитесь к общей архитектуре вашего сервиса (из ЛР 3).
+Предположим, что часть функций реализована через REST API, а часть — через
+SOAP. Составьте таблицу, в которой для каждого ключевого варианта использования
+укажите выбранный подход (REST/SOAP) и обоснование выбора. 
+Шаг 6. Документирование проектного решения.
+Оформите все результаты в виде раздела "Спецификация
+SOAP-интерфейсов". Включите туда:
+· 
+Обоснование использования SOAP для выбранных
+операций.
+· 
+XSD-схему для типов данных.
+· 
+Примеры XML-сообщений (запрос, ответ).
+· 
+Логическое описание WSDL-контракта.
+Пример WSDL-документа в Приложении 1.
+Требования к отчету:
+Отчет оформляется в виде PDF или DOCX-документа, содержащий:
+· 
+Номер варианта и название веб-сервиса, его
+ключевые функции.
+· 
+Результаты выполнения практической части:
+o 
+Результаты Шага 1 (анализ применимости SOAP с
+обоснованием).
+o 
+Результаты Шага 2 (примеры XML-сообщений запроса
+и ответа).
+o 
+Результаты Шага 3 (XSD-схема для типов данных).
+o 
+Результаты Шага 4 (описание WSDL-контракта).
+o 
+Результаты Шага 5 (таблица сравнения REST/SOAP
+для функций сервиса).
+o 
+Выводы о целесообразности использования SOAP в
+проекте.
+Контрольные вопросы к лабораторной работе
+Вопрос
+1. Структура SOAP-сообщения и назначение элементов.
+Опишите структуру
+SOAP-сообщения. Какие элементы являются обязательными, а какие опциональными? 
+Вопрос
+2. Роль WSDL в проектировании SOAP-сервисов.
+Что такое WSDL-документ
+и какова его роль в архитектуре SOAP-сервисов? Перечислите основные разделы
+WSDL (types, messages, portType, binding, service) и кратко объясните
+назначение каждого.
+Вопрос
+3. Сравнение SOAP и REST.
+Проведите
+сравнительный анализ SOAP и REST по следующим критериям: транспортный протокол,
+формат данных, поддержка безопасности, управление состоянием, обработка ошибок,
+производительность. Для каких классов задач использование SOAP остаётся более
+оправданным, чем REST? 
+Вопрос
+4. Обоснование выбора SOAP для функций сервиса.
+В лабораторной
+работе вы анализировали применимость SOAP для отдельных операций вашего
+сервиса. Опишите, какие нефункциональные требования (безопасность, надёжность,
+транзакционность и др.) могут повлиять на выбор SOAP вместо REST. Для какой из
+операций вашего проекта вы сочли использование SOAP целесообразным? Почему? 
+Вопрос
+5. Роль XML и XSD в проектировании SOAP-сервисов.
+Опишите структуру
+XML-документа и назначение пространств имён. Что такое XSD и какова его роль в
+контракте веб-сервиса (WSDL)? Приведите пример фрагмента XSD, определяющего
+сложный тип данных для одной из операций вашего проекта (или для
+гипотетического сервиса). Как XSD обеспечивает строгую типизацию и валидацию
+сообщений?
+Приложение 1
+ Пример документа WSDL
+<?xml version="1.0"
+encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+xmlns:tns="http://www.cleverbuilder.com/BookService/"
+xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+ name="BookService"
+targetNamespace="http://www.cleverbuilder.com/BookService/">
+<wsdl:documentation>Definition for a web service called
+BookService,
+ which can be
+used to add or retrieve books from a collection.
+</wsdl:documentation>
+ <!--
+ The
+`types` element defines the data types (XML elements)
+ that are
+used by the web service.
+ -->
+<wsdl:types>
+<xsd:schema
+targetNamespace="http://www.cleverbuilder.com/BookService/">
+<xsd:element name="Book">
+ <xsd:complexType>
+<xsd:sequence>
+<xsd:element name="ID" type="xsd:string"
+minOccurs="0"/>
+<xsd:element name="Title" type="xsd:string"/>
+<xsd:element name="Author" type="xsd:string"/>
+</xsd:sequence>
+ </xsd:complexType>
+</xsd:element>
+<xsd:element name="Books">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element ref="tns:Book" minOccurs="0"
+maxOccurs="unbounded"/>
+</xsd:sequence>
+ </xsd:complexType>
+</xsd:element>
+<xsd:element name="GetBook">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element name="ID" type="xsd:string"/>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+ <xsd:element
+name="GetBookResponse">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element ref="tns:Book" minOccurs="0"
+maxOccurs="1"/>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="AddBook">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element ref="tns:Book" minOccurs="1"
+maxOccurs="1"/>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="AddBookResponse">
+ <xsd:complexType>
+<xsd:sequence>
+<xsd:element ref="tns:Book" minOccurs="0"
+maxOccurs="1"/>
+</xsd:sequence>
+</xsd:complexType>
+</xsd:element>
+<xsd:element name="GetAllBooks">
+<xsd:complexType/>
+</xsd:element>
+<xsd:element name="GetAllBooksResponse">
+<xsd:complexType>
+<xsd:sequence>
+<xsd:element ref="tns:Book" minOccurs="0"
+maxOccurs="unbounded"/>
+</xsd:sequence>
+</xsd:complexType>
+ </xsd:element>
+</xsd:schema>
+</wsdl:types>
+ <!--
+ A wsdl
+`message` element is used to define a message
+ exchanged
+between a web service, consisting of zero
+ or more
+`part`s.
+ -->
+<wsdl:message name="GetBookRequest">
+ <wsdl:part
+element="tns:GetBook" name="parameters"/>
+</wsdl:message>
+<wsdl:message name="GetBookResponse">
+<wsdl:part element="tns:GetBookResponse"
+name="parameters"/>
+</wsdl:message>
+<wsdl:message name="AddBookRequest">
+<wsdl:part name="parameters"
+element="tns:AddBook"></wsdl:part>
+</wsdl:message>
+<wsdl:message name="AddBookResponse">
+<wsdl:part name="parameters"
+element="tns:AddBookResponse"></wsdl:part>
+</wsdl:message>
+<wsdl:message name="GetAllBooksRequest">
+ <wsdl:part
+name="parameters"
+element="tns:GetAllBooks"></wsdl:part>
+</wsdl:message>
+<wsdl:message name="GetAllBooksResponse">
+<wsdl:part name="parameters"
+element="tns:GetAllBooksResponse"></wsdl:part>
+</wsdl:message>
+ <!--
+ A WSDL
+`portType` is used to combine multiple `message`s
+ (e.g.
+input, output) into a single operation.
+ Here we
+define three synchronous (input/output) operations
+ and the
+`message`s that must be used for each.
+ -->
+<wsdl:portType name="BookService">
+ <wsdl:operation
+name="GetBook">
+<wsdl:input message="tns:GetBookRequest"/>
+<wsdl:output message="tns:GetBookResponse"/>
+</wsdl:operation>
+<wsdl:operation name="AddBook">
+<wsdl:input
+message="tns:AddBookRequest"></wsdl:input>
+ <wsdl:output
+message="tns:AddBookResponse"></wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="GetAllBooks">
+<wsdl:input
+message="tns:GetAllBooksRequest"></wsdl:input>
+<wsdl:output
+message="tns:GetAllBooksResponse"></wsdl:output>
+</wsdl:operation>
+</wsdl:portType>
+ <!--
+ The
+`binding` element defines exactly how each
+`operation` will take place over the network.
+ In this
+case, we are using SOAP.
+ -->
+<wsdl:binding name="BookServiceSOAP" type="tns:BookService">
+<soap:binding style="document"
+transport="http://schemas.xmlsoap.org/soap/http"/>
+<wsdl:operation name="GetBook">
+<soap:operation
+soapAction="http://www.cleverbuilder.com/BookService/GetBook"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="AddBook">
+<soap:operation
+soapAction="http://www.cleverbuilder.com/BookService/AddBook"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+</wsdl:output>
+</wsdl:operation>
+<wsdl:operation name="GetAllBooks">
+<soap:operation
+soapAction="http://www.cleverbuilder.com/BookService/GetAllBooks"/>
+<wsdl:input>
+<soap:body use="literal"/>
+</wsdl:input>
+<wsdl:output>
+<soap:body use="literal"/>
+ </wsdl:output>
+</wsdl:operation>
+</wsdl:binding>
+ <!--
+ The
+`service` element finally says where the service
+ can be
+accessed from - in other words, its endpoint.
+ -->
+<wsdl:service name="BookService">
+<wsdl:port binding="tns:BookServiceSOAP"
+name="BookServiceSOAP">
+<soap:address
+location="http://www.example.org/BookService"/>
+</wsdl:port>
+</wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,6 @@
+~$*
+.~lock*
+.DS_Store
+__MACOSX/
+__pycache__/
+*_NEW.xlsx
